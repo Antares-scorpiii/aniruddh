@@ -1,0 +1,209 @@
+window.LEDGER_CONTENT = {
+  meta: {
+    name: "Aniruddh Singh",
+    firstName: "Aniruddh",
+    lastName: "Singh",
+    tagline: "Electrical engineer who fell into AI and never came back. I build at the seam between embedded systems and machine learning — where hardware constraints force you to actually think.",
+    status: "Open to full-time roles",
+    email: "aniruddh.s.march@gmail.com",
+    location: "Bengaluru, India",
+    university: "National Institute of Technology Karnataka (NITK)",
+    degree: "M.Tech, Electrical Engineering",
+    availableFor: "Full-time, Research roles",
+    interests: "AI/ML, Embedded Systems, Hardware-ML",
+    links: {
+      github:   "https://github.com/Antares-scorpiii",
+      linkedin: "https://www.linkedin.com/in/242ps002/",
+      email:    "mailto:aniruddh.s.march@gmail.com"
+    }
+  },
+
+  about: {
+    paragraphs: [
+      "I'm an electrical engineer who got obsessed with AI — not the trendy kind, but the kind where you have to think about memory constraints, latency, and what happens when your model runs on 80KB of RAM. I spent the last year at Garrett Motion automating ASPICE compliance audits with multi-agent LLM systems, and the biggest lesson wasn't about LLMs. It was that you can't automate what you don't understand. I spent a month just learning ASPICE before I touched a model.",
+      "My projects tend to live at the boundary between hardware and software. Keyboards I've wired by hand. IoT systems that make real decisions from sensor data. A chess AI that runs entirely in your browser via WebAssembly. I care about the full stack — not just whether the model works, but what it takes to make it work reliably in the real world. The gap between simulation and hardware is a translation problem, and I've developed a deep respect for everything that gets lost in that gap.",
+      "When I'm not building, I'm on a long bike rides, losing a chess game on Lichess, or reading whatever speculative fiction is currently rewiring how I think. I'm always working on the next thing. That part doesn't change."
+    ]
+  },
+
+  projects: [
+    {
+      name: "ASPICE Compliance Auditor",
+      year: "2025",
+      description: "Agentic AI system built at Garrett Motion that automated compliance audits — 500+ engineering artifacts per sprint, 85% accuracy, 60% reduction in manual review cycles. Recognized with the Bravo Gold Award.",
+      tags: ["Python", "LangGraph", "RAG", "Multi-Agent LLMs"],
+      link: "",
+      status: "Working",
+      bullets: [
+        "Separate specialized agents for evidence extraction, requirement mapping, and consistency scoring — coordinated through LangGraph",
+        "Semantic retrieval pipelines built to handle complex ASPICE documentation hierarchies and cross-reference requirements",
+        "Modular architecture: adding ISO 26262 or IATF 16949 support required only data and prompt changes, no rewrites",
+        "Deployed to production — used by the systems engineering team across 15+ active projects"
+      ],
+      learnings: "You can't automate what you don't understand. I spent a month just learning ASPICE before I touched a model.",
+      gitLink: "https://github.com/Antares-scorpiii"
+    },
+    {
+      name: "Personalized Chess AI",
+      year: "2025",
+      description: "Trained a behavioral cloning model on 10,000+ of my own Lichess games, fine-tuned Maia to 57.5% move accuracy, then deployed the whole thing client-side via ONNX Runtime and WebAssembly.",
+      tags: ["PyTorch", "ONNX", "WebAssembly", "INT8 Quantization"],
+      link: "https://chess-ai-bot-beta.vercel.app/",
+      status: "Deployed",
+      bullets: [
+        "Behavioral cloning from scratch on personal game history: 32% validation accuracy as baseline",
+        "Fine-tuned Maia (human-like chess model) on personal data — accuracy to 57.5%, decision style preserved",
+        "Full pipeline: PyTorch → ONNX export → INT8 quantization → ONNX Runtime Web with WebAssembly",
+        "4x inference speedup through quantization; runs entirely in the browser, no server, games stay private"
+      ],
+      learnings: "Training is the easy part. Getting a model from your GPU to someone's browser without losing accuracy or speed — that's actual engineering.",
+      gitLink: "https://github.com/Antares-scorpiii/Chess-AI-model"
+    },
+    {
+      name: "Power Electronics Converter Design",
+      year: "2024",
+      description: "Designed and validated 8+ DC-DC converter topologies — push-pull, half-bridge, full-bridge, pulse — with full MATLAB/Simulink modeling before any hardware prototyping.",
+      tags: ["FPGA", "MATLAB/Simulink", "IGBT/MOSFET", "Control Systems"],
+      link: "",
+      status: "Finished",
+      bullets: [
+        "Isolated and non-isolated topologies across 8 different architectures, analyzed under varying load conditions",
+        "Simulink simulation pipeline used to verify control strategies and predict efficiency before hardware — cut iterations by 40%",
+        "FPGA- and MCU-based PWM control systems driving IGBT and MOSFET switches in real-time",
+        "Closed-loop regulation with efficiency analysis; simulation models matched hardware behavior closely"
+      ],
+      learnings: "Simulation and hardware are the same lesson delivered twice. Understanding why they differ is where the real knowledge is.",
+      gitLink: ""
+    },
+    {
+      name: "IoT Smart Energy Meter",
+      year: "2024",
+      description: "ESP8266-based energy monitoring system with real-time power tracking, relay automation, and wireless load control via Blynk. My first project designed for someone other than me to actually use.",
+      tags: ["ESP8266", "Embedded C/C++", "Blynk IoT", "Hall Sensors"],
+      link: "",
+      status: "Finished",
+      bullets: [
+        "Sub-second measurement updates using current sensor arrays and hall effect detection",
+        "Relay automation for wireless load switching with a mobile interface via Blynk platform",
+        "Firmware balanced three competing constraints: measurement accuracy, communication efficiency, and continuous power draw",
+        "Designed as a project for real users — focused on reliability, ease of use and development"
+      ],
+      learnings: "Elegant solutions come from understanding constraints deeply. You can't cut corners when someone else's electricity depends on it.",
+      gitLink: ""
+    },
+    {
+      name: "Handwired Split Keyboard",
+      year: "2024",
+      description: "Custom ergonomic split keyboard built without a PCB — handwired switch matrix, QMK firmware with multi-layer keymap, TRRS split communication, and 30% less finger travel than a standard layout.",
+      tags: ["Arduino Pro Micro", "QMK Firmware", "Matrix Wiring", "Embedded"],
+      link: "",
+      status: "Finished",
+      bullets: [
+        "Full n-key rollover via handwired matrix — no PCB means understanding every signal path manually",
+        "QMK firmware with multi-layer keymap, custom macros, and split protocol over TRRS connection",
+        "Building without a PCB forced deep understanding of matrix scanning, debouncing, and serial communication",
+        "Ergonomic layout reduced finger travel distance by 30% compared to standard keyboards"
+      ],
+      learnings: "Self-imposed constraints are the best teachers. I learned more from this than from most formal coursework.",
+      gitLink: "https://github.com/Antares-scorpiii"
+    },
+    {
+      name: "Smart Drip Irrigation System",
+      year: "2024",
+      description: "Weather-adaptive irrigation controller that fuses live soil moisture data with weather forecasts to schedule watering intelligently — 40% water reduction without compromising plant health.",
+      tags: ["ESP8266", "Blynk IoT", "OpenWeatherMap API", "Soil Sensors"],
+      link: "",
+      status: "Finished",
+      bullets: [
+        "Multi-zone control with independent scheduling per plant group",
+        "Weather-adaptive decision logic: rainfall forecast → skip irrigation, no wasted water",
+        "OpenWeatherMap integration for rainfall prediction and temperature-based evapotranspiration estimation",
+        "Pump automation with overflow protection and remote monitoring via Blynk"
+      ],
+      learnings: "IoT systems should be adaptive, not just automated. The difference is whether the system can change its mind.",
+      gitLink: ""
+    },
+    {
+      name: "Custom 65% Keyboard",
+      year: "2022",
+      description: "Fully custom keyboard from blank schematic to finished object — PCB designed in KiCAD, enclosure modeled and 3D-printed in FreeCAD, custom firmware with programmable macros.",
+      tags: ["KiCAD", "FreeCAD", "PCB Design", "3D Printing"],
+      link: "",
+      status: "Finished",
+      bullets: [
+        "Complete PCB design: electrical schematic, component placement, high-speed USB trace routing",
+        "3D-printed enclosure with tight tolerances engineered for switch mounting and acoustic dampening",
+        "Custom firmware with dynamic key remapping and programmable macro layers",
+        "First serious CAD project — learned that the gap between cheap and premium is often 0.2mm"
+      ],
+      learnings: "Details matter more than people admit. Sound, tolerance, finish — none of it is decoration when you use something every day.",
+      gitLink: ""
+    }
+  ],
+
+  futureProjects: [
+    {
+      when: "Q3 2026",
+      tag: "Building",
+      name: "Vane Maps",
+      blurb: "A maps app that routes you by comfort, not speed — real-time shade, wind, and temperature layered onto navigation for cyclists and walkers.",
+      detail: "I cycle through Bengaluru a lot. Over time I've memorized which routes are comfortable at noon in summer and which turn into wind tunnels in winter. That knowledge shouldn't require months of experience to access — it should be computable.\n\nVane Maps fuses weather APIs, solar angle calculations, satellite imagery for shadow detection, and elevation data to score comfort on every route segment. The optimization changes by user: elderly walkers want shade in summer, cyclists want to avoid headwinds, parents with strollers need smooth surfaces. Comfort is multi-dimensional and subjective, and making it configurable without overwhelming the UI is the hard problem.\n\nFirst milestone: a working prototype for Bengaluru that I can use on my own rides. If it passes that test, it's worth building further.",
+      tags: ["React", "Mapbox", "OpenWeatherMap", "NOAA Elevation"]
+    },
+    {
+      when: "Q3 2026",
+      tag: "Research",
+      name: "Smart Energy Meter — Production",
+      blurb: "A production-ready smart meter that identifies specific appliances from current signatures using edge AI, estimates your bill before it arrives, and fits India's actual infrastructure.",
+      detail: "My BTech project was a working proof of concept. This is the version designed to be manufactured, installed, and supported by real users.\n\nThe interesting engineering is edge AI on constrained hardware: running TensorFlow Lite on an ESP8266 — 80KB RAM, 160MHz — to classify appliances from current signatures and frequency harmonics. You cannot brute-force anything at that scale. Every inference has to be lean. The system should tell you which devices were running, when, and for how long — not just kilowatt-hours, which is what every meter on every wall already does.\n\nBeyond ML: DLMS/COSEM protocol compliance, tamper detection, firmware designed for real-world deployment, and a mobile app that's actually useful. In India's energy sector, this fills the gap between analog meters and expensive commercial smart meters. The constraint-based engineering is the most interesting part of the whole problem.",
+      tags: ["ESP8266", "TensorFlow Lite", "DLMS/COSEM", "Edge AI"]
+    }, 
+    {
+      when: "Q4 2026",
+      tag: "Designing",
+      name: "3D Portfolio Room",
+      blurb: "A portfolio that's a living room, not a page — real-time 3D in the browser with accurate sun angles, live weather shadows, and interactive artifacts for each project.",
+      detail: "Standard portfolio sites are resumes with better typography. I want something that reflects how I think about projects — as living things that grow and change, not finished deliverables.\n\nThe concept: a 3D room rendered in Three.js with real-time sun positioning and weather. Each hobby or project is an interactive object. Click the chess board to see my latest games. Click the keyboard to see build docs. Click the bookshelf to see what I'm reading. New projects materialize in the space as I complete them.\n\nIt's deliberately excessive. But portfolio websites are usually boring, and I don't want to be boring. Technical foundation: Blender for scene authoring, Three.js for runtime, a simple API for live project data. Open-source from the start so others can fork the concept.",
+      tags: ["Three.js", "Blender", "Next.js", "WebGL"]
+    }
+  ],
+
+  certifications: [],
+
+  experience: [
+    {
+      when: "Jun 2024 — Apr 2025",
+      company: "Garrett Motion",
+      role: "System Engineering Intern",
+      blurb: "Architected and deployed an agentic AI system that automated ASPICE compliance audits across the systems engineering team. Reduced manual review cycles by 60%, processed 500+ engineering artifacts per sprint at 85% accuracy. Earned the Bravo Gold Award for exceptional contribution — April 2025.",
+      tags: ["LangGraph", "Multi-Agent LLMs", "RAG", "Python", "ASPICE"]
+    }
+  ],
+
+  hobby: {
+    main: {
+      name: "Long-distance cycling",
+      stat: "90 km",
+      statLabel: "longest single ride",
+      blurb: "I cycle through Bengaluru for the same reason I like long debugging sessions — hours of sustained focus where your mind wanders while something runs in the background. My best thinking happens on a bike. It's also why I want to build Vane Maps; I've already memorized the comfortable routes through experience, and software should make that discovery instant."
+    },
+    sub: [
+      {
+        name: "Chess",
+        blurb: "Around 1600 on Lichess. I love it because you see the consequences of decisions immediately and you can study thousands of games in an afternoon. The pattern recognition builds in ways that carry into everything else. Building the Chess AI was inevitable — it was the most direct way to combine both obsessions."
+      },
+      {
+        name: "Mechanical keyboards",
+        blurb: "Three custom builds and counting — one handwired, one PCB, one still in progress. There's something genuinely satisfying about optimizing something you use 8 hours a day. I've gotten into switch mechanics, acoustic dampening, and the tolerances that separate a keyboard that sounds expensive from one that actually is. I share designs open-source because the community taught me most of what I know."
+      },
+      {
+        name: "Reading",
+        blurb: "Currently: The Bell Jar and Neuromancer simultaneously, which is a mood. I read speculative fiction and psychological deep dives — books that change how you think, not just what you know. Neuromancer invented the internet in fiction decades before it existed. That kind of imagination applied to engineering is what I'm chasing."
+      },
+      {
+        name: "Gaming",
+        blurb: "Narrative-driven AAA, mostly. Red Dead Redemption 2 is close to a perfect game — the world design is obsessive, the attention to detail is extraordinary, and the story doesn't let go. Games are interactive systems, and the best ones are masterclasses in making complexity feel alive and coherent. I play to understand how worlds work."
+      }
+    ]
+  }
+};
