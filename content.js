@@ -8,9 +8,9 @@ window.LEDGER_CONTENT = {
     email: "aniruddh.s.march@gmail.com",
     location: "Bengaluru, India",
     university: "National Institute of Technology Karnataka (NITK)",
-    degree: "M.Tech, Electrical Engineering",
-    availableFor: "Full-time, Research roles",
-    interests: "AI/ML, Embedded Systems, Hardware-ML",
+    degree: "M.Tech in Electrical Engineering",
+    availableFor: "Full-time",
+    interests: "Applied AI, AI/ML, Embedded Systems",
     links: {
       github: "https://github.com/Antares-scorpiii",
       linkedin: "https://www.linkedin.com/in/242ps002/",
