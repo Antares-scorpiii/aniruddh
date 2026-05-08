@@ -4,7 +4,7 @@ window.LEDGER_CONTENT = {
     firstName: "Aniruddh",
     lastName: "Singh",
     tagline: "Electrical engineer who fell into AI and never came back. I build at the seam between embedded systems and machine learning — where hardware constraints force you to actually think.",
-    status: "Open to full-time roles",
+    status: "Exploring",
     email: "aniruddh.s.march@gmail.com",
     location: "Bengaluru, India",
     university: "National Institute of Technology Karnataka (NITK)",
@@ -12,16 +12,16 @@ window.LEDGER_CONTENT = {
     availableFor: "Full-time, Research roles",
     interests: "AI/ML, Embedded Systems, Hardware-ML",
     links: {
-      github:   "https://github.com/Antares-scorpiii",
+      github: "https://github.com/Antares-scorpiii",
       linkedin: "https://www.linkedin.com/in/242ps002/",
-      email:    "mailto:aniruddh.s.march@gmail.com"
+      email: "mailto:aniruddh.s.march@gmail.com"
     }
   },
 
   about: {
     paragraphs: [
-      "I'm an electrical engineer who got obsessed with AI — not the trendy kind, but the kind where you have to think about memory constraints, latency, and what happens when your model runs on 80KB of RAM. I spent the last year at Garrett Motion automating ASPICE compliance audits with multi-agent LLM systems, and the biggest lesson wasn't about LLMs. It was that you can't automate what you don't understand. I spent a month just learning ASPICE before I touched a model.",
-      "My projects tend to live at the boundary between hardware and software. Keyboards I've wired by hand. IoT systems that make real decisions from sensor data. A chess AI that runs entirely in your browser via WebAssembly. I care about the full stack — not just whether the model works, but what it takes to make it work reliably in the real world. The gap between simulation and hardware is a translation problem, and I've developed a deep respect for everything that gets lost in that gap.",
+      "I'm an electrical engineer who got obsessed with AI — not the trendy kind, but the kind where you have to think about memory constraints, latency, and what happens when your model runs on 80KB of RAM. I spent the last year at Garrett Motion automating ASPICE compliance audits with multi-agent LLM systems, and the biggest lesson wasn't about LLMs. It was that you can't automate what you don't understand. I spent a month just learning ASPICE before I touched the AI.",
+      "My dream projects tend to live at the boundary between hardware and software. Keyboards I've wired by hand. IoT systems that make real decisions from sensor data. A chess AI that runs entirely in your browser via WebAssembly. I care about the full stack — not just whether the model works, but what it takes to make it work reliably in the real world. The gap between simulation and hardware is a translation problem, and I've developed a deep respect for everything that gets lost in that gap.",
       "When I'm not building, I'm on a long bike rides, losing a chess game on Lichess, or reading whatever speculative fiction is currently rewiring how I think. I'm always working on the next thing. That part doesn't change."
     ]
   },
@@ -30,23 +30,23 @@ window.LEDGER_CONTENT = {
     {
       name: "ASPICE Compliance Auditor",
       year: "2025",
-      description: "Agentic AI system built at Garrett Motion that automated compliance audits — 500+ engineering artifacts per sprint, 85% accuracy, 60% reduction in manual review cycles. Recognized with the Bravo Gold Award.",
-      tags: ["Python", "LangGraph", "RAG", "Multi-Agent LLMs"],
+      description: "Agentic AI system built at Garrett Motion that automated compliance audits and resuced the pre-audit preparation significantly while maintaining quality of a manual review. Recognized with the Bravo Gold Award for development of the system.",
+      tags: ["Python", "LangGraph", "RAG", "Multi-Agent AI"],
       link: "",
-      status: "Working",
+      status: "Scaling",
       bullets: [
         "Separate specialized agents for evidence extraction, requirement mapping, and consistency scoring — coordinated through LangGraph",
-        "Semantic retrieval pipelines built to handle complex ASPICE documentation hierarchies and cross-reference requirements",
-        "Modular architecture: adding ISO 26262 or IATF 16949 support required only data and prompt changes, no rewrites",
-        "Deployed to production — used by the systems engineering team across 15+ active projects"
+        "Semantic and Vector-less Retrieval pipelines built to handle complex project artefacts including but not limited to plans and requirements",
+        "Modular architecture: Adding custom rules is as simple as adding as filling a form",
+        "Used by system engineers to speed up project development at Garrett Motion"
       ],
-      learnings: "You can't automate what you don't understand. I spent a month just learning ASPICE before I touched a model.",
-      gitLink: "https://github.com/Antares-scorpiii"
+      learnings: "You can't automate what you don't understand. Most crucial part is not the Implementation details but making sure you have a clear vision before starting",
+      gitLink: ""
     },
     {
       name: "Personalized Chess AI",
       year: "2025",
-      description: "Trained a behavioral cloning model on 10,000+ of my own Lichess games, fine-tuned Maia to 57.5% move accuracy, then deployed the whole thing client-side via ONNX Runtime and WebAssembly.",
+      description: "Trained a behavioral cloning model on 3000+ of my own Lichess games, fine-tuned Maia to 57.5% move accuracy, then deployed the whole thing client-side via ONNX Runtime and WebAssembly.",
       tags: ["PyTorch", "ONNX", "WebAssembly", "INT8 Quantization"],
       link: "https://chess-ai-bot-beta.vercel.app/",
       status: "Deployed",
@@ -54,9 +54,10 @@ window.LEDGER_CONTENT = {
         "Behavioral cloning from scratch on personal game history: 32% validation accuracy as baseline",
         "Fine-tuned Maia (human-like chess model) on personal data — accuracy to 57.5%, decision style preserved",
         "Full pipeline: PyTorch → ONNX export → INT8 quantization → ONNX Runtime Web with WebAssembly",
-        "4x inference speedup through quantization; runs entirely in the browser, no server, games stay private"
+        "4x inference speedup through quantization; runs entirely in the browser, no server, games stay private",
+        "Deployed using Vercel and made a docs page on Github"
       ],
-      learnings: "Training is the easy part. Getting a model from your GPU to someone's browser without losing accuracy or speed — that's actual engineering.",
+      learnings: "Training is the easy part. Getting a model from your GPU to someone's browser without losing accuracy or speed is what matters.",
       gitLink: "https://github.com/Antares-scorpiii/Chess-AI-model"
     },
     {
@@ -88,7 +89,7 @@ window.LEDGER_CONTENT = {
         "Firmware balanced three competing constraints: measurement accuracy, communication efficiency, and continuous power draw",
         "Designed as a project for real users — focused on reliability, ease of use and development"
       ],
-      learnings: "Elegant solutions come from understanding constraints deeply. You can't cut corners when someone else's electricity depends on it.",
+      learnings: "Elegant solutions come from understanding constraints deeply. You cannot develop what you do not care about",
       gitLink: ""
     },
     {
@@ -104,8 +105,8 @@ window.LEDGER_CONTENT = {
         "Building without a PCB forced deep understanding of matrix scanning, debouncing, and serial communication",
         "Ergonomic layout reduced finger travel distance by 30% compared to standard keyboards"
       ],
-      learnings: "Self-imposed constraints are the best teachers. I learned more from this than from most formal coursework.",
-      gitLink: "https://github.com/Antares-scorpiii"
+      learnings: "Best kind of project are one's that make you stay up till 3 soldering the pins. Excitement while working on this is unparalleled",
+      gitLink: ""
     },
     {
       name: "Smart Drip Irrigation System",
@@ -147,17 +148,17 @@ window.LEDGER_CONTENT = {
       tag: "Building",
       name: "Vane Maps",
       blurb: "A maps app that routes you by comfort, not speed — real-time shade, wind, and temperature layered onto navigation for cyclists and walkers.",
-      detail: "I cycle through Bengaluru a lot. Over time I've memorized which routes are comfortable at noon in summer and which turn into wind tunnels in winter. That knowledge shouldn't require months of experience to access — it should be computable.\n\nVane Maps fuses weather APIs, solar angle calculations, satellite imagery for shadow detection, and elevation data to score comfort on every route segment. The optimization changes by user: elderly walkers want shade in summer, cyclists want to avoid headwinds, parents with strollers need smooth surfaces. Comfort is multi-dimensional and subjective, and making it configurable without overwhelming the UI is the hard problem.\n\nFirst milestone: a working prototype for Bengaluru that I can use on my own rides. If it passes that test, it's worth building further.",
-      tags: ["React", "Mapbox", "OpenWeatherMap", "NOAA Elevation"]
+      detail: "I walk through Bengaluru a lot. Over time I've memorized which routes are comfortable at noon in summer and which turn into wind tunnels in winter. That knowledge shouldn't require months of experience to access — it should be computable.\n\nVane Maps fuses weather APIs, solar angle calculations, satellite imagery for shadow detection, and elevation data to score comfort on every route segment. The optimization changes by user: elderly walkers want shade in summer, cyclists want to avoid headwinds, parents with strollers need smooth surfaces. Comfort is multi-dimensional and subjective, and making it configurable without overwhelming the UI is crucial.\n\nFirst milestone: a working prototype for Bengaluru that I can use on my own rides. If it passes that test, it's worth building further.",
+      tags: ["React", "Mapbox", "OpenWeatherMap", "NOAA Elevation", "Google Maps API"]
     },
     {
       when: "Q3 2026",
       tag: "Research",
       name: "Smart Energy Meter — Production",
       blurb: "A production-ready smart meter that identifies specific appliances from current signatures using edge AI, estimates your bill before it arrives, and fits India's actual infrastructure.",
-      detail: "My BTech project was a working proof of concept. This is the version designed to be manufactured, installed, and supported by real users.\n\nThe interesting engineering is edge AI on constrained hardware: running TensorFlow Lite on an ESP8266 — 80KB RAM, 160MHz — to classify appliances from current signatures and frequency harmonics. You cannot brute-force anything at that scale. Every inference has to be lean. The system should tell you which devices were running, when, and for how long — not just kilowatt-hours, which is what every meter on every wall already does.\n\nBeyond ML: DLMS/COSEM protocol compliance, tamper detection, firmware designed for real-world deployment, and a mobile app that's actually useful. In India's energy sector, this fills the gap between analog meters and expensive commercial smart meters. The constraint-based engineering is the most interesting part of the whole problem.",
+      detail: "My BTech project was a working proof of concept. This is the version designed to be manufactured, installed, and supported by real users.\n\nThe interesting engineering is edge AI on constrained hardware: running TensorFlow Lite on an ESP8266 — 80KB RAM, 160MHz — to classify appliances from current signatures and frequency harmonics. You cannot brute-force anything at that scale. Every inference has to be lean. The system should tell you which devices were running, when, and for how long — not just kilowatt-hours, which is what every meter on every wall already does.\n\nBeyond ML: DLMS/COSEM protocol compliance, tamper detection, firmware designed for real-world deployment, and a mobile app that's actually useful. In India's energy sector, this fills the gap between analog meters and expensive commercial smart meters. This will be a smart meter which not just monitors the usage but actively help the users manage their consumption.",
       tags: ["ESP8266", "TensorFlow Lite", "DLMS/COSEM", "Edge AI"]
-    }, 
+    },
     {
       when: "Q4 2026",
       tag: "Designing",
@@ -175,7 +176,7 @@ window.LEDGER_CONTENT = {
       when: "Jun 2024 — Apr 2025",
       company: "Garrett Motion",
       role: "System Engineering Intern",
-      blurb: "Architected and deployed an agentic AI system that automated ASPICE compliance audits across the systems engineering team. Reduced manual review cycles by 60%, processed 500+ engineering artifacts per sprint at 85% accuracy. Earned the Bravo Gold Award for exceptional contribution — April 2025.",
+      blurb: "Architected and deployed an agentic AI system that automated ASPICE compliance audits across the systems engineering team. Reduced manual review cycles significantly, processed thousands of requirements per release for several projects. Earned the Bravo Gold Award for exceptional contribution — April 2025.",
       tags: ["LangGraph", "Multi-Agent LLMs", "RAG", "Python", "ASPICE"]
     }
   ],
@@ -183,26 +184,26 @@ window.LEDGER_CONTENT = {
   hobby: {
     main: {
       name: "Long-distance cycling",
-      stat: "90 km",
+      stat: "92 km",
       statLabel: "longest single ride",
-      blurb: "I cycle through Bengaluru for the same reason I like long debugging sessions — hours of sustained focus where your mind wanders while something runs in the background. My best thinking happens on a bike. It's also why I want to build Vane Maps; I've already memorized the comfortable routes through experience, and software should make that discovery instant."
+      blurb: "I love cycling ever since i was a kid. Roads, gravel, dirt; dawn or dusk; rain or clear skies, i can always be sure i will feel my best when i am pedaling. I am a firm believer that people who cycle are happier people — there is something about the rhythm of it, the open air, the way distance becomes personal"
     },
     sub: [
       {
         name: "Chess",
-        blurb: "Around 1600 on Lichess. I love it because you see the consequences of decisions immediately and you can study thousands of games in an afternoon. The pattern recognition builds in ways that carry into everything else. Building the Chess AI was inevitable — it was the most direct way to combine both obsessions."
+        blurb: "Around 1300 on Lichess. I love it because it forces you to think about your next move every time. There is no learn this and win strategy, you study games, recognize patterns, get good; it all takes time and is built slowly. The pattern recognition builds in ways that carry into everything else. Building the Chess AI was inevitable — it was the most direct way to combine both obsessions."
       },
       {
         name: "Mechanical keyboards",
-        blurb: "Three custom builds and counting — one handwired, one PCB, one still in progress. There's something genuinely satisfying about optimizing something you use 8 hours a day. I've gotten into switch mechanics, acoustic dampening, and the tolerances that separate a keyboard that sounds expensive from one that actually is. I share designs open-source because the community taught me most of what I know."
-      },
-      {
-        name: "Reading",
-        blurb: "Currently: The Bell Jar and Neuromancer simultaneously, which is a mood. I read speculative fiction and psychological deep dives — books that change how you think, not just what you know. Neuromancer invented the internet in fiction decades before it existed. That kind of imagination applied to engineering is what I'm chasing."
+        blurb: "Three custom builds and counting — one handwired, one PCB, one still in progress. There's something genuinely satisfying about optimizing something you use 8 hours a day. I've gotten into switch mechanics, acoustic, and the tolerances that separate a keyboard that sounds expensive from one that actually is. I aim to share my next design with the community as a way of giving back what i have learnt over the years"
       },
       {
         name: "Gaming",
-        blurb: "Narrative-driven AAA, mostly. Red Dead Redemption 2 is close to a perfect game — the world design is obsessive, the attention to detail is extraordinary, and the story doesn't let go. Games are interactive systems, and the best ones are masterclasses in making complexity feel alive and coherent. I play to understand how worlds work."
+        blurb: "Narrative-driven AAA, mostly. Red Dead Redemption 2 is close to a perfect game — the world design is obsessive, the attention to detail is extraordinary, and the story doesn't let go. Games are interactive systems, and the best ones are masterclasses in making complexity feel alive and coherent. I play to understand how worlds work. Primary motivation for making an interactive room for portfolio came when i was exploring an abandoned cabin in RDR2, there is beauty in exploration and i have deep admiration for such beauty"
+      },
+      {
+        name: "Reading",
+        blurb: "Currently: The Bell Jar and Neuromancer simultaneously, which is a mood. I read speculative fiction and psychological deep dives — books that change how you think, not just what you know. Neuromancer invented the internet in fiction decades before it existed."
       }
     ]
   }

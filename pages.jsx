@@ -7,7 +7,7 @@ function Hero() {
     <section className="hero">
       <div className="container">
         <div className="row">
-          <div className="photo" aria-hidden="true">PHOTO</div>
+          <img className="photo" src="image/photo.jpg" alt="Aniruddh Singh" />
           <div style={{ flex: 1, minWidth: 0 }}>
             <div className="meta-line">
               {"\n"}
