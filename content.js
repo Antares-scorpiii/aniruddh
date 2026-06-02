@@ -3,7 +3,7 @@ window.LEDGER_CONTENT = {
     name: "Aniruddh Singh",
     firstName: "Aniruddh",
     lastName: "Singh",
-    tagline: "Electrical engineer who fell into AI and never came back. I build at the seam between embedded systems and machine learning — where hardware constraints force you to actually think.",
+    tagline: "Electrical engineer who found his way into AI. \n I want to build systems that are genuinely useful to people, that encourage students to imagine and build, and that push creativity and innovation a little further.",
     status: "Exploring",
     email: "aniruddh.s.march@gmail.com",
     location: "Bengaluru, India",
@@ -20,7 +20,7 @@ window.LEDGER_CONTENT = {
 
   about: {
     paragraphs: [
-      "I'm an electrical engineer who got obsessed with AI — not the trendy kind, but the kind where you have to think about memory constraints, latency, and what happens when your model runs on 80KB of RAM. I spent the last year at Garrett Motion automating ASPICE compliance audits with multi-agent LLM systems, and the biggest lesson wasn't about LLMs. It was that you can't automate what you don't understand. I spent a month just learning ASPICE before I touched the AI.",
+      "I'm an electrical engineer who got obsessed with AI — not the trendy kind, but the kind where you have to think about memory constraints, latency, and reliability. I spent the last year at Garrett Motion automating ASPICE compliance audits with multi-agent LLM systems, and the biggest lesson wasn't about LLMs. It was that you can't automate what you don't understand. I spent a month learning ASPICE before I touched the AI.",
       "My dream projects tend to live at the boundary between hardware and software. Keyboards I've wired by hand. IoT systems that make real decisions from sensor data. A chess AI that runs entirely in your browser via WebAssembly. I care about the full stack — not just whether the model works, but what it takes to make it work reliably in the real world. The gap between simulation and hardware is a translation problem, and I've developed a deep respect for everything that gets lost in that gap.",
       "When I'm not building, I'm on a long bike rides, losing a chess game on Lichess, or reading whatever speculative fiction is currently rewiring how I think. I'm always working on the next thing. That part doesn't change."
     ]
@@ -160,6 +160,14 @@ window.LEDGER_CONTENT = {
       tags: ["ESP8266", "TensorFlow Lite", "DLMS/COSEM", "Edge AI"]
     },
     {
+      when: "Q3 2026",
+      tag: "Research",
+      name: "Personal AI Assistant",
+      blurb: "A personal, self-hostable AI assistant for managing files, notes, and research — designed to think with the user, not just summarize for them.",
+      detail: "Tools like NotebookLM, Claude Projects, and AnythingLLM proved that source-grounded AI is genuinely useful. They also made the limits obvious. Most of them are still built around document chat, summaries, and retrieval pipelines. That is helpful, but it is not enough. What I want to build is not another stale personal AI assistant that behaves like a thin RAG wrapper. The goal is a system that becomes a real thinking partner: something that helps develop ideas over time, preserves context, and supports deeper exploration instead of collapsing everything into a quick answer.\n\nThe problems I keep running into with existing systems are cost, hallucination, lack of control, and weak long-term memory. They are good at answering in the moment, but much worse at helping with the actual process of thinking — keeping track of evolving ideas, connecting scattered notes, remembering decisions, and working in a way that feels genuinely personal. I want a system that is self-hostable, configurable, and reliable enough that I can trust it with my own files, notes, and research without feeling locked into someone else's workflow or product assumptions.\n\nA big inspiration here is Obsidian and the idea of a personal knowledge system that grows with the user. This project aims to combine that kind of openness with an assistant layer that can organize, retrieve, synthesize, and remember without becoming intrusive or overbearing. It should reduce the management overhead of note-taking and structuring so that creativity can stay fluid. Instead of forcing premature conclusions like most chatbots do, it should help ideas stay alive longer, branch naturally, and become clearer over time. The assistant should not replace the user's mind — it should act as an extension of it.",
+      tags: ["AI Assistant", "Self-Hosted", "Obsidian", "RAG", "Knowledge Systems"]
+    },
+    {
       when: "Q4 2026",
       tag: "Designing",
       name: "3D Portfolio Room",
@@ -169,7 +177,36 @@ window.LEDGER_CONTENT = {
     }
   ],
 
-  certifications: [],
+  certifications: [
+    {
+      name: "Bravo Gold Certificate",
+      issuer: "Garrett Motion Pvt Ltd",
+      date: "Apr 2026",
+      image: "image/certs/Bravo_gold.png",
+      driveLink: "https://drive.google.com/file/d/1NrI0GTzR3uezsmVQ4MyEAA08C4UzD4BD/view?usp=drive_link"
+    },
+    {
+      name: "Docker Mastery",
+      issuer: "Udemy",
+      date: "Dec 2025",
+      image: "image/certs/Docker.png",
+      driveLink: "https://drive.google.com/file/d/1f9oFFSqBnPBsYKvkAB9-bzzDPZ98MncW/view?usp=sharing",
+    },
+    {
+      name: "AI Fluency",
+      issuer: "Anthropic",
+      date: "Nov 2025",
+      image: "image/certs/AI_Fluency.png",
+      driveLink: "https://drive.google.com/file/d/1ULUkqEJ-ceSf0pONMH0-Iu-idmiY3gSU/view?usp=sharing"
+    },
+    {
+      name: "Pyhton Bootcamp",
+      issuer: "Udemy",
+      date: "Sept 2025",
+      image: "image/certs/Python.png",
+      driveLink: "https://drive.google.com/file/d/16Vf34NmZnUPiYO0esvM4M7-Tpxx2v-5F/view?usp=sharing",
+    }
+  ],
 
   experience: [
     {

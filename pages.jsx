@@ -38,7 +38,7 @@ function Hero() {
 /* ---------- Home page ---------- */
 function HomePage() {
   const topProjects = C.projects.slice(0, 3);
-  const topCerts = C.certifications.slice(0, 3);
+  const topCerts = C.certifications.slice(0, 4);
   const topFuture = C.futureProjects.slice(0, 2);
   const topExp = C.experience.slice(0, 2);
 

@@ -64,11 +64,11 @@ function TopNav({ route }) {
   }, [dark]);
 
   const links = [
-  ["/", "Home"],
-  ["/projects", "Projects"],
-  ["/future", "Future"],
-  ["/experience", "Experience"],
-  ["/hobbies", "Hobbies"]];
+    ["/", "Home"],
+    ["/projects", "Projects"],
+    ["/future", "Future"],
+    ["/experience", "Experience"],
+    ["/hobbies", "Hobbies"]];
 
   // Animated active marker
   const navRef = useRef(null);
@@ -86,7 +86,7 @@ function TopNav({ route }) {
       return;
     }
     const idx = links.findIndex(([p]) =>
-    p === "/" ? route === "/" : route === p || route.startsWith(p + "/")
+      p === "/" ? route === "/" : route === p || route.startsWith(p + "/")
     );
     const el = linkRefs.current[idx];
     if (!el) {
@@ -123,9 +123,9 @@ function TopNav({ route }) {
         <nav ref={navRef} className={open ? "open" : ""}>
           {links.map(([p, l], idx) => {
             const active =
-            p === "/" ?
-            route === "/" :
-            route === p || route.startsWith(p + "/");
+              p === "/" ?
+                route === "/" :
+                route === p || route.startsWith(p + "/");
             return (
               <a
                 key={p}
@@ -144,7 +144,7 @@ function TopNav({ route }) {
               ...(marker.snap ? { transition: "none" } : {})
             }}
             aria-hidden="true" />
-          
+
         </nav>
         <div className="right">
           <button
@@ -152,14 +152,14 @@ function TopNav({ route }) {
             aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
             title={dark ? "Light mode" : "Dark mode"}
             onClick={() => setDark((d) => !d)}>
-            
+
             {dark ?
-            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
                 <circle cx="10" cy="10" r="3.5" />
                 <path d="M10 1.5v2M10 16.5v2M3.5 10h-2M18.5 10h-2M5 5l-1.4-1.4M16.4 16.4L15 15M5 15l-1.4 1.4M16.4 3.6L15 5" />
               </svg> :
 
-            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M16 11.5A6.5 6.5 0 0 1 8.5 4a6.5 6.5 0 1 0 7.5 7.5z" />
               </svg>
             }
@@ -168,7 +168,7 @@ function TopNav({ route }) {
             className="menu-btn"
             aria-label="Menu"
             onClick={() => setOpen((o) => !o)}>
-            
+
             <span />
           </button>
         </div>
@@ -183,7 +183,7 @@ function Foot() {
   const onCopy = async () => {
     try {
       await navigator.clipboard.writeText(C.meta.email);
-    } catch {}
+    } catch { }
     setCopied(true);
     setTimeout(() => setCopied(false), 1600);
   };
@@ -243,7 +243,7 @@ function ProjectRow({ p, compact, open: controlledOpen, onToggle, onNavigate }) 
       : () => setInternalOpen((o) => !o);
 
   const hasLiveLink = p.link && p.link !== "" && p.link !== "#";
-  const hasGitLink  = p.gitLink && p.gitLink !== "";
+  const hasGitLink = p.gitLink && p.gitLink !== "";
 
   return (
     <div ref={rowRef} className="project-row reveal" onClick={handleClick} style={{ cursor: "pointer" }}>
@@ -293,14 +293,73 @@ function ProjectRow({ p, compact, open: controlledOpen, onToggle, onNavigate }) 
 }
 
 function CertRow({ c }) {
-  return (
-    <a className="cert-row reveal" href={c.driveLink} target="_blank" rel="noreferrer">
-      <div className="name">{c.name}</div>
-      <div className="issuer">{c.issuer}</div>
-      <div className="date">{c.date}</div>
-    </a>);
+  const [open, setOpen] = useState(false);
+  const rowRef = useRef(null);
 
+  useEffect(() => {
+    const el = rowRef.current;
+    if (!el) return;
+
+    if (open) el.classList.add("open");
+    else el.classList.remove("open");
+  }, [open]);
+
+  return (
+    <div
+      ref={rowRef}
+      className="cert-row-expand"
+      onClick={() => setOpen((o) => !o)}
+      role="button"
+      tabIndex={0}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          setOpen((o) => !o);
+        }
+      }}
+      aria-expanded={open}
+    >
+      <div className="cert-row-head">
+        <img className="cert-thumb" src={c.image} alt={c.name} />
+
+        <div className="cert-main">
+          <div className="cert-name">
+            {c.name}
+            <span className="cert-chevron">{open ? "▴" : "▾"}</span>
+          </div>
+          <div className="cert-issuer">{c.issuer}</div>
+        </div>
+
+        <div className="cert-date">{c.date}</div>
+      </div>
+
+      <div className="cert-expand">
+        <div className="cert-expand-inner" onClick={(e) => e.stopPropagation()}>
+          <img className="cert-full" src={c.image} alt={c.name} />
+
+          <div className="cert-expand-meta">
+            <div className="cert-expand-title">{c.name}</div>
+            <div className="cert-expand-sub">
+              {c.issuer} · {c.date}
+            </div>
+
+            {c.driveLink && (
+              <a
+                href={c.driveLink}
+                target="_blank"
+                rel="noreferrer"
+                className="cert-open-link"
+              >
+                Open original
+              </a>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
 }
+
 
 function ExpRow({ x, open: controlledOpen, onToggle, onNavigate }) {
   const [internalOpen, setInternalOpen] = useState(false);
