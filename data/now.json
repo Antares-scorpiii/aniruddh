@@ -6,35 +6,32 @@
       "author": "Vladimir Nabokov",
       "url": "https://hardcover.app/books/lolita",
       "cover": "https://assets.hardcover.app/edition/17689704/9a48d6942044157f27c509964f32328398b5ac4b.jpeg",
-      "state": "reading"
+      "state": "reading",
+      "finished": ""
     },
     {
       "title": "Neuromancer",
       "author": "William Gibson",
       "url": "https://hardcover.app/books/neuromancer",
       "cover": "https://assets.hardcover.app/editions/30401722/203725739738019-PxOL.jpg",
-      "state": "reading"
-    },
-    {
-      "title": "Fahrenheit 451",
-      "author": "Ray Bradbury",
-      "url": "https://hardcover.app/books/fahrenheit-451",
-      "cover": "https://assets.hardcover.app/edition/6336191/3d353406f14fd36043a8bdfb8c3288f90ee4f96c.jpeg",
-      "state": "finished"
-    },
-    {
-      "title": "1984",
-      "author": "George Orwell",
-      "url": "https://hardcover.app/books/1984",
-      "cover": "https://assets.hardcover.app/edition/29258002/fb69559e-7c34-40cb-8518-3ef4898b830c.jpg",
-      "state": "finished"
+      "state": "reading",
+      "finished": ""
     },
     {
       "title": "कफन",
       "author": "Munshi Premchand",
       "url": "https://hardcover.app/books/1935-4eb2af9a-dcc9-4687-88ae-e9fcfc5626e3",
       "cover": "https://assets.hardcover.app/external_data/4418138/7a8fb0bdeb561d85786e49fbb492f7fdb1903788.jpeg",
-      "state": "finished"
+      "state": "finished",
+      "finished": "2026-09-20"
+    },
+    {
+      "title": "1984",
+      "author": "George Orwell",
+      "url": "https://hardcover.app/books/1984",
+      "cover": "https://assets.hardcover.app/edition/29258002/fb69559e-7c34-40cb-8518-3ef4898b830c.jpg",
+      "state": "finished",
+      "finished": "2026-04-01"
     }
   ],
   "chess": {
