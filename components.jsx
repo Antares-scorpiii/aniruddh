@@ -117,7 +117,7 @@ function TopNav({ route }) {
         <div className="left">
           <a className="brand" href="#/" onClick={() => setOpen(false)}>
             <span className="dot" />
-            The Ledger
+            Antares
           </a>
         </div>
         <nav ref={navRef} className={open ? "open" : ""}>
@@ -197,15 +197,15 @@ function Foot() {
             <span className={"copied" + (copied ? " show" : "")}>Copied.</span>
           </span>
         </div>
-        <p className="muted" style={{ marginTop: "1.2rem", maxWidth: 440 }}>Click to copy. I love to connect with people
-
-        </p>
+        <p className="muted" style={{ marginTop: "1.2rem", maxWidth: 440 }}>Click to copy. I love to connect with people</p>
+        <p className="why-name">{C.meta.whyAntares}</p>
 
         <div className="footer-row">
           <span>© {new Date().getFullYear()} {C.meta.name}</span>
           <div className="footnav">
             <a href={C.meta.links.github} target="_blank" rel="noreferrer">GitHub</a>
             <a href={C.meta.links.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
+            <a href={C.meta.links.devto} target="_blank" rel="noreferrer">dev.to</a>
             <a href="#/projects">Projects</a>
             <a href="#/future">Future</a>
             <a href="#/experience">Experience</a>
@@ -220,6 +220,52 @@ function Foot() {
 /* ---------- Reusable bits ---------- */
 function Eyebrow({ children }) {
   return <div className="eyebrow">{children}</div>;
+}
+
+/* Line symbols, from the Quiet page design. */
+const ICONS = {
+  text: <path d="M4 6h16M4 12h16M4 18h10" />,
+  result: <><path d="M2.5 12h19M2.5 8.5v7M21.5 8.5v7" /><circle className="f" cx="12" cy="12" r="4" /></>,
+  learned: <path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.900V15h7v-1.100A6 6 0 0 0 12 3z" />,
+  code: <path d="m8 7-5 5 5 5M16 7l5 5-5 5" />,
+  data: <><ellipse cx="12" cy="5.5" rx="8" ry="2.8" /><path d="M4 5.5v13c0 1.5 3.6 2.8 8 2.8s8-1.3 8-2.8v-13M4 12c0 1.5 3.6 2.8 8 2.8s8-1.3 8-2.8" /></>,
+  read: <path d="M12 6.5C9.5 4.7 6.5 4.3 3 4.5v14c3.5-.2 6.5.2 9 2 2.5-1.800 5.500-2.200 9-2v-14c-3.500-.2-6.500.2-9 2zM12 6.500v14" />,
+  play: <path d="M7 4.500v15l12-7.500z" />
+};
+function Icon({ kind }) {
+  return <svg className="ic" viewBox="0 0 24 24" aria-hidden="true">{ICONS[kind]}</svg>;
+}
+
+/* A labelled part of an open project; its symbol hangs left of the text. */
+function Block({ kind, label, children }) {
+  return (
+    <div className="blk">
+      <Icon kind={kind} />
+      <p className="lab">{label}</p>
+      {children}
+    </div>
+  );
+}
+
+/* Link, what it is, and why to open it. */
+function Resources({ items }) {
+  return (
+    <ul className="res">
+      {items.map((r) => (
+        <li key={r.url}>
+          <Icon kind={r.kind} />
+          <a href={r.url} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()}>{r.name}</a>
+          <span className="res-note">{r.note}</span>
+          {r.why && <span className="res-why">{r.why}</span>}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/* "a ==marked== line" -> the one phrase worth remembering gets the marker. */
+function marked(text) {
+  return text.split("==").map((t, i) => (i % 2 ? <mark key={i}>{t}</mark> : t));
 }
 
 function ProjectRow({ p, compact, open: controlledOpen, onToggle, onNavigate }) {
@@ -242,9 +288,6 @@ function ProjectRow({ p, compact, open: controlledOpen, onToggle, onNavigate }) 
       ? onToggle
       : () => setInternalOpen((o) => !o);
 
-  const hasLiveLink = p.link && p.link !== "" && p.link !== "#";
-  const hasGitLink = p.gitLink && p.gitLink !== "";
-
   return (
     <div ref={rowRef} className="project-row reveal" onClick={handleClick} style={{ cursor: "pointer" }}>
       <h3 className="title">
@@ -252,39 +295,25 @@ function ProjectRow({ p, compact, open: controlledOpen, onToggle, onNavigate }) 
         {!isNavigate && <span className="project-chevron">▾</span>}
       </h3>
       <span className="year">{p.year}</span>
-      {!compact && <p className="desc">{p.description}</p>}
-      <div className="footer">
-        <div className="tags">
-          {p.tags.map((t) => <span className="tag" key={t}>{t}</span>)}
-        </div>
-        {p.status === "in-progress" &&
-          <span className="progress-pill"><span className="dot" /> In progress</span>}
-        {p.status === "archived" &&
-          <span className="progress-pill" style={{ color: "var(--text-faint)" }}>
-            <span className="dot" style={{ background: "var(--text-faint)" }} /> Archived
-          </span>}
-      </div>
+      {!compact && <p className="desc">{marked(p.description)}</p>}
+      <p className="tech">{p.tags.join(", ")}</p>
       {!isNavigate && (
         <div className="project-detail">
           <div className="project-detail-inner">
-            {p.bullets && p.bullets.length > 0 && (
+            <Block kind="text" label="How it works">
               <ul className="project-bullets">
                 {p.bullets.map((b, bi) => <li key={bi}>{b}</li>)}
               </ul>
+            </Block>
+            {p.results && (
+              <Block kind="result" label="Result">
+                <ul className="project-bullets">
+                  {p.results.map((b, bi) => <li key={bi}>{b}</li>)}
+                </ul>
+              </Block>
             )}
-            {p.learnings && <p className="project-learning">"{p.learnings}"</p>}
-            {(hasLiveLink || hasGitLink) && (
-              <div className="project-detail-links">
-                {hasGitLink && (
-                  <a href={p.gitLink} target="_blank" rel="noreferrer"
-                    onClick={(e) => e.stopPropagation()}>GitHub →</a>
-                )}
-                {hasLiveLink && (
-                  <a href={p.link} target="_blank" rel="noreferrer"
-                    onClick={(e) => e.stopPropagation()}>Live →</a>
-                )}
-              </div>
-            )}
+            <Block kind="learned" label="Learned"><p>{p.learnings}</p></Block>
+            {p.links && <Resources items={p.links} />}
           </div>
         </div>
       )}
@@ -398,17 +427,10 @@ function ExpRow({ x, open: controlledOpen, onToggle, onNavigate }) {
         <p>{x.blurb}</p>
         {!isNavigate ? (
           <div className="exp-row-detail">
-            {x.tags && x.tags.length > 0 &&
-              <div className="extras">
-                {x.tags.map((t) => <span className="tag" key={t}>{t}</span>)}
-              </div>
-            }
+            {x.tags && <p className="tech">{x.tags.join(", ")}</p>}
           </div>
         ) : (
-          x.tags && x.tags.length > 0 &&
-          <div className="extras">
-            {x.tags.map((t) => <span className="tag" key={t}>{t}</span>)}
-          </div>
+          x.tags && <p className="tech">{x.tags.join(", ")}</p>
         )}
       </div>
     </div>
@@ -419,6 +441,6 @@ function ExpRow({ x, open: controlledOpen, onToggle, onNavigate }) {
 Object.assign(window, {
   useReveal, useRoute, parseHash, navTo,
   TopNav, Foot, Eyebrow,
-  ProjectRow, CertRow, ExpRow,
+  ProjectRow, CertRow, ExpRow, Resources,
   C
 });

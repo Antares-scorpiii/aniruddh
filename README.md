@@ -1,4 +1,4 @@
-# The Ledger
+# Antares
 
 My personal site. Built with React (no build step), content-first architecture, and a deliberately simple stack.
 
@@ -8,7 +8,7 @@ My personal site. Built with React (no build step), content-first architecture, 
 
 ## What it is
 
-A personal site covering projects, experience, future ideas, and a few things from off-screen. The name comes from the idea of keeping an honest record — work done, lessons learned, what's next.
+A personal site covering projects, experience, future ideas, and a few things from off-screen. Antares is the name I use on GitHub, dev.to and Hugging Face.
 
 ## Stack
 
@@ -27,6 +27,8 @@ pages.jsx        page-level layouts
 future.jsx       the future projects section
 app.jsx          routing and root render
 styles.css       all styles
+data/now.json    current books and chess stats, written by scripts/sync.mjs
+scripts/         weekly sync from Hardcover and Lichess (GitHub Actions), plus its test
 ```
 
 Built by Aniruddh Singh

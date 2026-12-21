@@ -17,6 +17,7 @@ function Hero() {
               <span className="ink">{C.meta.lastName}.</span>
             </h1>
             <p className="tagline">{C.meta.tagline}</p>
+            <p className="intro">{C.meta.intro}</p>
             <div className="row-bottom">
               <span className="status">
                 <span className="pulse" />
@@ -25,6 +26,7 @@ function Hero() {
               <div className="sociallinks">
                 <a href={C.meta.links.github} target="_blank" rel="noreferrer">GitHub</a>
                 <a href={C.meta.links.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
+                <a href={C.meta.links.devto} target="_blank" rel="noreferrer">dev.to</a>
                 <a href={C.meta.links.email}>Email</a>
               </div>
             </div>
@@ -58,7 +60,7 @@ function HomePage() {
           </div>
           <dl className="about-detail reveal">
             <dt>Based in</dt><dd>{C.meta.location}</dd>
-            <dt>Studying</dt><dd>{C.meta.degree}</dd>
+            <dt>Studied</dt><dd>{C.meta.degree}</dd>
             <dt>Interested in</dt><dd>{C.meta.interests}</dd>
             <dt>Available for</dt><dd>{C.meta.availableFor}</dd>
           </dl>
@@ -169,26 +171,17 @@ function HomePage() {
       {/* Hobbies teaser */}
       <section className="section">
         <div className="container">
-          <div className="section-head">
-            <div>
-              <Eyebrow>06 · Off-screen</Eyebrow>
-              <h2 className="section-heading" style={{ marginBottom: 0 }}>
-                {C.hobby.main.name}.
-              </h2>
-            </div>
-            <span className="index">A small obsession</span>
-          </div>
-          <div className="hobby-hero reveal">
-            <div className="card">
-              <span className="mono muted">This year</span>
-              <p className="stat">{C.hobby.main.stat}</p>
-              <p className="muted" style={{ marginTop: "0.4rem" }}>{C.hobby.main.statLabel}</p>
-            </div>
-            <div className="card">
-              <span className="mono muted">Why</span>
-              <h3>{C.hobby.main.name}</h3>
-              <p>{C.hobby.main.blurb}</p>
-            </div>
+          <Eyebrow>06 · Off-screen</Eyebrow>
+          <h2 className="section-heading">
+            Books, chess, <em>and writing it down.</em>
+          </h2>
+          <div className="threads reveal">
+            {[["Reading", C.hobbies.reading], ["Chess", C.hobbies.chess], ["Writing", C.hobbies.writing]].map(([name, blurb]) => (
+              <a className="thread-card" href="#/hobbies" key={name}>
+                <h3>{name}</h3>
+                <p>{blurb}</p>
+              </a>
+            ))}
           </div>
         </div>
       </section>
@@ -260,45 +253,161 @@ function ExperiencePage() {
   );
 }
 
+/* ---------- Live data from Hardcover and Lichess ---------- */
+function useNow() {
+  const [now, setNow] = useStateP(null);
+  useEffectP(() => {
+    let live = true;
+    fetch("data/now.json")
+      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+      .then((d) => live && setNow(d))
+      .catch(() => {});
+    return () => { live = false; };
+  }, []);
+  return now;
+}
+
+// "2026-06-02" -> "2 June", or "2 June 2025" once it's a different year.
+function pretty(iso) {
+  const d = new Date(iso + "T00:00:00");
+  const month = d.toLocaleString("en-GB", { month: "long" });
+  const year = d.getFullYear() === new Date().getFullYear() ? "" : ` ${d.getFullYear()}`;
+  return `${d.getDate()} ${month}${year}`;
+}
+
+function monthsSince(iso) {
+  const d = new Date(iso + "T00:00:00");
+  return (new Date().getFullYear() - d.getFullYear()) * 12
+    + (new Date().getMonth() - d.getMonth());
+}
+
+// A quiet month is a fact, not a gap to apologise for: say when it last
+// happened rather than printing a zero.
+function Lede({ count, unit, last, quiet }) {
+  if (count > 0) {
+    return <p className="lede"><strong>{count}</strong> {unit} this month.</p>;
+  }
+  if (!last) return <p className="lede muted">{quiet}</p>;
+  const gap = monthsSince(last);
+  return (
+    <p className="lede muted">
+      {quiet} Last was {pretty(last)}
+      {gap >= 1 && <span className="lede-gap"> — {gap === 1 ? "a month" : `${gap} months`} ago</span>}.
+    </p>
+  );
+}
+
+function ReadingSection({ reading = [] }) {
+  const current = reading.filter((b) => b.state === "reading");
+  const done = reading.filter((b) => b.state === "finished");
+  return (
+    <section className="section thread">
+      <Eyebrow>Reading</Eyebrow>
+      <h2 className="section-heading">On the shelf<em>.</em></h2>
+      <p className="thread-blurb">{C.hobbies.reading}</p>
+      {done.length > 0 && current.length === 0 && (
+        <p className="lede muted">Between books at the moment.</p>
+      )}
+      <ul className="shelf">
+        {[...current, ...done].map((b, i) => (
+          <li key={i} className={b.state}>
+            <a href={b.url} target="_blank" rel="noreferrer" title={`${b.title} — ${b.author}`}>
+              {b.cover
+                ? <img src={b.cover} alt={b.title} loading="lazy" />
+                : <span className="shelf-blank">{b.title.slice(0, 1)}</span>}
+            </a>
+            <div className="shelf-meta">
+              <a href={b.url} target="_blank" rel="noreferrer">{b.title}</a>
+              <span className="muted">{b.author}</span>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+function ChessSection({ chess }) {
+  return (
+    <section className="section thread">
+      <Eyebrow>Chess</Eyebrow>
+      <h2 className="section-heading">Over the board<em>.</em></h2>
+      <p className="thread-blurb">{C.hobbies.chess}</p>
+      {chess && <ChessStats chess={chess} />}
+    </section>
+  );
+}
+
+function ChessStats({ chess }) {
+  return (
+    <>
+      <Lede
+        count={chess.playedThisMonth}
+        unit="games"
+        last={chess.lastPlayed}
+        quiet="No games this month."
+      />
+      <dl className="ratings">
+        <div><dt>Blitz</dt><dd>{chess.blitz}</dd></div>
+        <div><dt>Rapid</dt><dd>{chess.rapid}</dd></div>
+        <div><dt>Games played</dt><dd>{chess.games.toLocaleString()}</dd></div>
+        <div><dt>Hours lost to it</dt><dd>{chess.hours.toLocaleString()}</dd></div>
+      </dl>
+      <a className="cta" href={chess.url} target="_blank" rel="noreferrer">
+        Challenge me →
+      </a>
+    </>
+  );
+}
+
+/* Posts come straight from dev.to; if that fails the profile link still shows. */
+function WritingSection() {
+  const [posts, setPosts] = useStateP([]);
+  useEffectP(() => {
+    let live = true;
+    fetch("https://dev.to/api/articles?username=antaresscorpiii&per_page=5")
+      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+      .then((d) => live && setPosts(d))
+      .catch(() => {});
+    return () => { live = false; };
+  }, []);
+  return (
+    <section className="section thread">
+      <Eyebrow>Writing</Eyebrow>
+      <h2 className="section-heading">On dev.to<em>.</em></h2>
+      <p className="thread-blurb">{C.hobbies.writing}</p>
+      <Resources items={posts.map((p) => ({
+        kind: "read", name: p.title, url: p.url,
+        note: `${pretty(p.published_at.slice(0, 10))}, ${p.reading_time_minutes} min`
+      }))} />
+      <a className="cta" href={C.meta.links.devto} target="_blank" rel="noreferrer">
+        All posts on dev.to →
+      </a>
+    </section>
+  );
+}
+
 /* ---------- Hobbies page ---------- */
 function HobbiesPage() {
-  const h = C.hobby;
+  const now = useNow();
+
   return (
     <div className="page">
       <div className="container">
         <a className="back-link" href="#/">← Back to home</a>
         <header className="page-intro reveal">
-          <Eyebrow>Off-screen · Hobby</Eyebrow>
-          <h1>{h.main.name}<em>.</em></h1>
-          <p>{h.main.blurb}</p>
+          <Eyebrow>Off-screen</Eyebrow>
+          <h1>What I do <em>when I'm not building.</em></h1>
         </header>
 
-        <div className="hobby-hero reveal">
-          <div className="card">
-            <span className="mono muted">This year</span>
-            <p className="stat">{h.main.stat}</p>
-            <p className="muted" style={{ marginTop: "0.4rem" }}>{h.main.statLabel}</p>
-          </div>
-          <div className="card">
-            <span className="mono muted">The shape of it</span>
-            <h3>A weekly rhythm</h3>
-            <p>Three easy runs in the week, one long on Sunday, one workout if I'm feeling brave. Slow build, no heroics.</p>
-          </div>
-        </div>
-
-        <section className="section" style={{ borderTop: "none" }}>
-          <Eyebrow>Within it</Eyebrow>
-          <h2 className="section-heading">A few smaller threads.</h2>
-          <div className="subhobbies reveal">
-            {h.sub.map((s, i) => (
-              <div className="subhobby" key={i}>
-                <span className="num">0{i + 1}</span>
-                <h4>{s.name}</h4>
-                <p>{s.blurb}</p>
-              </div>
-            ))}
-          </div>
-        </section>
+        <ReadingSection reading={now?.reading} />
+        <ChessSection chess={now?.chess} />
+        <WritingSection />
+        {now && (
+          <p className="now-updated mono muted">
+            Books and chess synced from Hardcover and Lichess · {pretty(now.updated)}
+          </p>
+        )}
       </div>
     </div>
   );
