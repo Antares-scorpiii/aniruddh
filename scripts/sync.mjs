@@ -12,9 +12,10 @@ async function hardcover() {
       user_books(
         where: { status_id: { _in: [2, 3] } }
         order_by: { updated_at: desc }
-        limit: 20
+        limit: 100
       ) {
         status_id
+        last_read_date
         book { title slug cached_image cached_contributors }
       }
     }
@@ -41,12 +42,16 @@ async function hardcover() {
     author: author(r.book.cached_contributors),
     url: `https://hardcover.app/books/${r.book.slug}`,
     cover: r.book.cached_image?.url ?? "",
-    state: r.status_id === 2 ? "reading" : "finished"
+    state: r.status_id === 2 ? "reading" : "finished",
+    finished: r.status_id === 3 ? r.last_read_date ?? "" : ""
   }));
 
+  // Finished means finished this year, newest first. No finish date, not shown.
+  const year = String(new Date().getFullYear());
   return [
     ...books.filter((b) => b.state === "reading"),
-    ...books.filter((b) => b.state === "finished").slice(0, 3)
+    ...books.filter((b) => b.finished.startsWith(year))
+      .sort((a, b) => b.finished.localeCompare(a.finished))
   ];
 }
 

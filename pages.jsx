@@ -297,32 +297,116 @@ function Lede({ count, unit, last, quiet }) {
   );
 }
 
+function Shelf({ books }) {
+  return (
+    <ul className="shelf">
+      {books.map((b) => (
+        <li key={b.url}>
+          <a href={b.url} target="_blank" rel="noreferrer" title={`${b.title} — ${b.author}`}>
+            {b.cover
+              ? <img src={b.cover} alt={b.title} loading="lazy" />
+              : <span className="shelf-blank">{b.title.slice(0, 1)}</span>}
+          </a>
+          <div className="shelf-meta">
+            <a href={b.url} target="_blank" rel="noreferrer">{b.title}</a>
+            <span className="muted">{b.author}</span>
+          </div>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/* One scrolling row. Arrows show on hover, only on a side with more books;
+   touch screens swipe instead. */
+function ScrollShelf({ books }) {
+  const wrap = useRefP(null);
+  const [more, setMore] = useStateP({ left: false, right: false });
+  const row = () => wrap.current.querySelector(".shelf");
+  const measure = () => {
+    const r = row();
+    const left = r.scrollLeft > 2;
+    const right = r.scrollLeft + r.clientWidth < r.scrollWidth - 2;
+    setMore((m) => (m.left === left && m.right === right ? m : { left, right }));
+  };
+  const step = (dir) => {
+    const [a, b] = row().children;
+    row().scrollBy({ left: dir * (b.offsetLeft - a.offsetLeft) });
+  };
+  return (
+    <div className="shelf-scroll" ref={wrap}
+      onMouseEnter={measure} onFocus={measure} onScrollCapture={measure}>
+      <Shelf books={books} />
+      <button className="shelf-arrow left" aria-label="Previous book" disabled={!more.left} onClick={() => step(-1)}>‹</button>
+      <button className="shelf-arrow right" aria-label="Next book" disabled={!more.right} onClick={() => step(1)}>›</button>
+    </div>
+  );
+}
+
+/* Formspree emails me whatever gets typed. _gotcha is its spam trap: people
+   never see it, bots fill it in. */
+function SuggestBook() {
+  const [state, setState] = useStateP("idle"); // idle | sending | sent | failed
+  const submit = async (e) => {
+    e.preventDefault();
+    const form = e.currentTarget;
+    setState("sending");
+    try {
+      const r = await fetch(form.action, {
+        method: "POST", body: new FormData(form), headers: { Accept: "application/json" }
+      });
+      if (!r.ok) throw new Error(r.status);
+      setState("sent");
+    } catch {
+      setState("failed");
+    }
+  };
+  return (
+    <form className="suggest" action={C.meta.suggestForm} method="POST" onSubmit={submit}>
+      {state !== "sent" && <>
+        <label htmlFor="suggest-book">Suggest me a book</label>
+        <div className="suggest-row">
+          <input id="suggest-book" name="book" type="text" required maxLength={200} pattern=".*\S.*"
+            title="Type a book title" placeholder="Title, and why if you like" autoComplete="off"
+            onInput={() => state !== "sending" && setState("idle")} />
+          <button type="submit" disabled={state === "sending"}>{state === "sending" ? "Sending…" : "Send →"}</button>
+        </div>
+        <input type="hidden" name="_subject" value="A book for you" />
+        <input className="suggest-trap" type="text" name="_gotcha" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+      </>}
+      <p className="suggest-note muted" role="status">
+        {state === "sent" && "Thanks, I'll look it up."}
+        {state === "failed" && "That didn't send. Try again in a minute?"}
+      </p>
+    </form>
+  );
+}
+
 function ReadingSection({ reading = [] }) {
+  const [open, setOpen] = useStateP(false);
   const current = reading.filter((b) => b.state === "reading");
-  const done = reading.filter((b) => b.state === "finished");
+  const done = reading.filter((b) => b.finished);
   return (
     <section className="section thread">
       <Eyebrow>Reading</Eyebrow>
       <h2 className="section-heading">On the shelf<em>.</em></h2>
       <p className="thread-blurb">{C.hobbies.reading}</p>
+      {current.length > 0 && <Shelf books={current} />}
       {done.length > 0 && current.length === 0 && (
         <p className="lede muted">Between books at the moment.</p>
       )}
-      <ul className="shelf">
-        {[...current, ...done].map((b, i) => (
-          <li key={i} className={b.state}>
-            <a href={b.url} target="_blank" rel="noreferrer" title={`${b.title} — ${b.author}`}>
-              {b.cover
-                ? <img src={b.cover} alt={b.title} loading="lazy" />
-                : <span className="shelf-blank">{b.title.slice(0, 1)}</span>}
-            </a>
-            <div className="shelf-meta">
-              <a href={b.url} target="_blank" rel="noreferrer">{b.title}</a>
-              <span className="muted">{b.author}</span>
-            </div>
-          </li>
-        ))}
-      </ul>
+      {done.length > 0 && (
+        <div className={"shelf-done" + (open ? " open" : "")}>
+          <button className="lede" aria-expanded={open} onClick={() => setOpen(!open)}>
+            <strong>{done.length}</strong> {done.length === 1 ? "book" : "books"} finished in {done[0].finished.slice(0, 4)}
+            <span className="project-chevron">▾</span>
+          </button>
+          <div className="project-detail">
+            <div className="shelf-done-inner"><ScrollShelf books={done} /></div>
+          </div>
+        </div>
+      )}
+      <SuggestBook />
     </section>
   );
 }

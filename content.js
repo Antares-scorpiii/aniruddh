@@ -18,7 +18,8 @@ window.LEDGER_CONTENT = {
       linkedin: "https://www.linkedin.com/in/antares-scorpiii",
       devto: "https://dev.to/antaresscorpiii",
       email: "mailto:aniruddh.s.march@gmail.com"
-    }
+    },
+    suggestForm: "https://formspree.io/f/xeakrrjl"
   },
 
   about: {
@@ -211,14 +212,6 @@ window.LEDGER_CONTENT = {
       blurb: "A production-ready smart meter that identifies specific appliances from current signatures using edge AI, estimates your bill before it arrives, and fits India's actual infrastructure.",
       detail: "My BTech project was a working proof of concept. This is the version designed to be manufactured, installed, and supported by real users.\n\nThe interesting engineering is edge AI on constrained hardware: running TensorFlow Lite on an ESP8266 — 80KB RAM, 160MHz — to classify appliances from current signatures and frequency harmonics. You cannot brute-force anything at that scale. Every inference has to be lean. The system should tell you which devices were running, when, and for how long — not just kilowatt-hours, which is what every meter on every wall already does.\n\nBeyond ML: DLMS/COSEM protocol compliance, tamper detection, firmware designed for real-world deployment, and a mobile app that's actually useful. In India's energy sector, this fills the gap between analog meters and expensive commercial smart meters. This will be a smart meter which not just monitors the usage but actively help the users manage their consumption.",
       tags: ["ESP8266", "TensorFlow Lite", "DLMS/COSEM", "Edge AI"]
-    },
-    {
-      when: "Later",
-      tag: "Research",
-      name: "Personal AI Assistant",
-      blurb: "A personal, self-hostable AI assistant for managing files, notes, and research — designed to think with the user, not just summarize for them.",
-      detail: "Tools like NotebookLM, Claude Projects, and AnythingLLM proved that source-grounded AI is genuinely useful. They also made the limits obvious. Most of them are still built around document chat, summaries, and retrieval pipelines. That is helpful, but it is not enough. What I want to build is not another stale personal AI assistant that behaves like a thin RAG wrapper. The goal is a system that becomes a real thinking partner: something that helps develop ideas over time, preserves context, and supports deeper exploration instead of collapsing everything into a quick answer.\n\nThe problems I keep running into with existing systems are cost, hallucination, lack of control, and weak long-term memory. They are good at answering in the moment, but much worse at helping with the actual process of thinking — keeping track of evolving ideas, connecting scattered notes, remembering decisions, and working in a way that feels genuinely personal. I want a system that is self-hostable, configurable, and reliable enough that I can trust it with my own files, notes, and research without feeling locked into someone else's workflow or product assumptions.\n\nA big inspiration here is Obsidian and the idea of a personal knowledge system that grows with the user. This project aims to combine that kind of openness with an assistant layer that can organize, retrieve, synthesize, and remember without becoming intrusive or overbearing. It should reduce the management overhead of note-taking and structuring so that creativity can stay fluid. Instead of forcing premature conclusions like most chatbots do, it should help ideas stay alive longer, branch naturally, and become clearer over time. The assistant should not replace the user's mind — it should act as an extension of it.",
-      tags: ["AI Assistant", "Self-Hosted", "Obsidian", "RAG", "Knowledge Systems"]
     }
   ],
 
@@ -271,7 +264,7 @@ window.LEDGER_CONTENT = {
   ],
 
   hobbies: {
-    reading: "I read speculative fiction and psychological deep dives — books that change how you think, not just what you know. Neuromancer invented the internet in fiction decades before it existed.",
+    reading: "What I'm reading now, and what I've finished this year.",
     chess: "I love it because it forces you to think about your next move every time. There is no learn this and win strategy: you study games, recognize patterns, get good, and it is all built slowly. Building the Chess AI was inevitable.",
     writing: "I write up what I build on dev.to, mostly the measurements: what worked, what didn't, and what it cost."
   }

@@ -15,6 +15,8 @@ process.chdir(tmp);
 
 process.env.HARDCOVER_TOKEN = "t";
 
+const YEAR = new Date().getFullYear();
+
 // Shape copied from a real /v1/graphql response, trimmed.
 const hc = {
   data: { me: [{ user_books: [
@@ -23,12 +25,13 @@ const hc = {
         cached_image: { url: "https://assets.hardcover.app/book/1/hp.jpg", color: "#eed8ce" },
         cached_contributors: [{ author: { id: 80626, slug: "jk-rowling", name: "J.K. Rowling" },
           contribution: "Author", primary: true }] } },
-    { status_id: 3, book: { title: "The Hunger Games", slug: "the-hunger-games",
+    { status_id: 3, last_read_date: `${YEAR}-01-03`, book: { title: "The Hunger Games", slug: "the-hunger-games",
         cached_contributors: [{ author: { id: 155743, slug: "suzanne-collins",
           name: "Suzanne Collins" }, contribution: null }] } },
-    { status_id: 3, book: { title: "B2", slug: "b2", cached_image: null, cached_contributors: [] } },
-    { status_id: 3, book: { title: "B3", slug: "b3", cached_contributors: [] } },
-    { status_id: 3, book: { title: "B4-should-be-cut", slug: "b4", cached_contributors: [] } }
+    { status_id: 3, last_read_date: `${YEAR}-01-01`, book: { title: "B3", slug: "b3", cached_contributors: [] } },
+    { status_id: 3, last_read_date: `${YEAR}-01-02`, book: { title: "B2", slug: "b2", cached_image: null, cached_contributors: [] } },
+    { status_id: 3, last_read_date: `${YEAR - 1}-12-31`, book: { title: "B4-should-be-cut", slug: "b4", cached_contributors: [] } },
+    { status_id: 3, last_read_date: null, book: { title: "B5-undated-cut", slug: "b5", cached_contributors: [] } }
   ] }] }
 };
 
@@ -64,7 +67,7 @@ await import(new URL("./sync.mjs", SELF).href);
 
 const out = JSON.parse(readFileSync("data/now.json", "utf8"));
 assert.match(out.updated, /^\d{4}-\d{2}-\d{2}$/, "updated is a date");
-assert.equal(out.reading.length, 4, "1 reading + 3 finished (4th dropped)");
+assert.equal(out.reading.length, 4, "1 reading + 3 finished this year");
 assert.equal(out.reading[0].title, "Harry Potter and the Philosopher's Stone");
 assert.equal(out.reading[0].state, "reading");
 assert.equal(out.reading[0].author, "J.K. Rowling", "real contributor shape");
@@ -72,9 +75,10 @@ assert.equal(out.reading[0].url, "https://hardcover.app/books/harry-potter-and-t
 assert.equal(out.reading[1].author, "Suzanne Collins", "finished book author");
 assert.equal(out.reading[1].state, "finished");
 assert.equal(out.reading[0].cover, "https://assets.hardcover.app/book/1/hp.jpg", "cover url");
+assert.deepEqual(out.reading.slice(1).map(b => b.title), ["The Hunger Games", "B2", "B3"], "newest finish first");
 assert.equal(out.reading[2].cover, "", "missing cover degrades to empty string");
 assert.equal(out.reading[2].author, "", "empty contributors degrade to empty string");
-assert.ok(!out.reading.some(b => b.title.includes("cut")), "finished list capped");
+assert.ok(!out.reading.some(b => b.title.includes("cut")), "last year's and undated books dropped");
 assert.equal(out.chess.blitz, 1183, "blitz rating");
 assert.equal(out.chess.games, 3937, "lifetime games");
 assert.equal(out.chess.hours, 394, "play time in hours");
