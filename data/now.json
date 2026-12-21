@@ -16,10 +16,10 @@
       "state": "reading"
     },
     {
-      "title": "कफन",
-      "author": "Munshi Premchand",
-      "url": "https://hardcover.app/books/1935-4eb2af9a-dcc9-4687-88ae-e9fcfc5626e3",
-      "cover": "https://assets.hardcover.app/external_data/4418138/7a8fb0bdeb561d85786e49fbb492f7fdb1903788.jpeg",
+      "title": "Fahrenheit 451",
+      "author": "Ray Bradbury",
+      "url": "https://hardcover.app/books/fahrenheit-451",
+      "cover": "https://assets.hardcover.app/edition/6336191/3d353406f14fd36043a8bdfb8c3288f90ee4f96c.jpeg",
       "state": "finished"
     },
     {
@@ -30,10 +30,10 @@
       "state": "finished"
     },
     {
-      "title": "Fahrenheit 451",
-      "author": "Ray Bradbury",
-      "url": "https://hardcover.app/books/fahrenheit-451",
-      "cover": "https://assets.hardcover.app/edition/6336191/3d353406f14fd36043a8bdfb8c3288f90ee4f96c.jpeg",
+      "title": "कफन",
+      "author": "Munshi Premchand",
+      "url": "https://hardcover.app/books/1935-4eb2af9a-dcc9-4687-88ae-e9fcfc5626e3",
+      "cover": "https://assets.hardcover.app/external_data/4418138/7a8fb0bdeb561d85786e49fbb492f7fdb1903788.jpeg",
       "state": "finished"
     }
   ],
