@@ -24,6 +24,7 @@ function Hero() {
                 {C.meta.status}
               </span>
               <div className="sociallinks">
+                <a href={C.meta.links.resume} target="_blank" rel="noreferrer">Resume</a>
                 <a href={C.meta.links.github} target="_blank" rel="noreferrer">GitHub</a>
                 <a href={C.meta.links.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
                 <a href={C.meta.links.devto} target="_blank" rel="noreferrer">dev.to</a>
@@ -236,7 +237,8 @@ function ExperiencePage() {
         <header className="page-intro reveal">
           <Eyebrow>Experience · Where I've worked</Eyebrow>
           <h1>The work, <em>and the people behind it.</em></h1>
-          <p>A short, honest log of where I've spent my time and what I picked up along the way.</p>
+          <p style={{ maxWidth: "none" }}>A short, honest log of where I've spent my time and what I picked up along the way.</p>
+          <p className="sociallinks"><a href={C.meta.links.resume} target="_blank" rel="noreferrer">Full resume (PDF)</a></p>
         </header>
         <div className="exp-list">
           {C.experience.map((x, i) => (

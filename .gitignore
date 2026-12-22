@@ -1,2 +1,6 @@
 .vercel
 .impeccable
+
+# Resume: only the PDF is published; source, notes and LaTeX build files stay local
+Resume/*
+!Resume/resume.pdf

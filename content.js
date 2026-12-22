@@ -14,6 +14,7 @@ window.LEDGER_CONTENT = {
     availableFor: "Full-time",
     interests: "Applied AI, AI/ML, Embedded Systems",
     links: {
+      resume: "Resume/resume.pdf",
       github: "https://github.com/Antares-scorpiii",
       linkedin: "https://www.linkedin.com/in/antares-scorpiii",
       devto: "https://dev.to/antaresscorpiii",
